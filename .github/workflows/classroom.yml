@@ -2,8 +2,6 @@ name: Autograding Tests
 'on':
 - push
 - repository_dispatch
-- workflow_dispatch
-  
 permissions:
   checks: write
   actions: read
@@ -15,20 +13,15 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-    - name: pytest
-      id: pytest
+    - name: test 1
+      id: test-1
       uses: classroom-resources/autograding-python-grader@v1
       with:
         timeout: 10
-        max-score: 9
-        setup-command: pip install -r requirements.txt
+        setup-command: pip install requirements.txt
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
-        PYTEST_RESULTS: "${{steps.pytest.outputs.result}}"
+        TEST-1_RESULTS: "${{steps.test-1.outputs.result}}"
       with:
-        runners: pytest
-    - name: Test with pytest  
-      run: coverage run -m pytest  -v -s  
-    - name: Generate Coverage Report  
-      run: coverage report -m
+        runners: test-1
